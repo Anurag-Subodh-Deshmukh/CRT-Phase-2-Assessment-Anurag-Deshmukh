@@ -1,0 +1,36 @@
+# Q20 — docker-compose.yml: postgres db + Spring Boot app
+# ---------------------------------------------------------
+
+version: "3.9"
+
+services:
+
+  # (a) Database service using postgres:15
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: mydb           # database name
+      POSTGRES_USER: myuser       # database user
+      POSTGRES_PASSWORD: mypass   # database password
+    ports:
+      - "5432:5432"               # expose Postgres to host (optional, useful for debugging)
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # persist data across restarts
+
+  # (b) Spring Boot application service
+  app:
+    image: myapp:latest           # image built with: docker build -t myapp:latest .
+    container_name: spring_app
+    ports:
+      - "8080:8080"               # map host port 8080 → container port 8080
+    environment:
+      # Tell the app how to reach the db service (uses Docker's internal DNS)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mydb
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: mypass
+    depends_on:
+      - db                        # app container starts only after db container starts
+
+volumes:
+  pgdata:                         # named volume for Postgres data persistence

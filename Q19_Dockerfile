@@ -1,0 +1,33 @@
+# Q19 — Dockerfile for Spring Boot app
+# --------------------------------------
+# Base image: eclipse-temurin:21-jre  (lightweight JRE, no JDK overhead)
+# JAR location: target/app.jar
+# Exposed port: 8080
+
+FROM eclipse-temurin:21-jre
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy the built JAR from the host into the container
+COPY target/app.jar app.jar
+
+# Inform Docker that the container listens on port 8080
+EXPOSE 8080
+
+# Command to run the application
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+# -------------------------------------------------------
+# Build and Run Commands (run from project root directory)
+# -------------------------------------------------------
+
+# 1. Build the Docker image and tag it as myapp:latest
+#    docker build -t myapp:latest .
+
+# 2. Run the container, mapping host port 8080 → container port 8080
+#    docker run -p 8080:8080 myapp:latest
+
+# Optional: run in detached (background) mode
+#    docker run -d -p 8080:8080 --name myapp-container myapp:latest

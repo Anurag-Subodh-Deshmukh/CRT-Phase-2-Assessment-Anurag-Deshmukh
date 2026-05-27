@@ -1,0 +1,18 @@
+# Q12 — application.yml: Register product-service with Eureka
+# ------------------------------------------------------------
+
+spring:
+  application:
+    name: product-service        # logical name Eureka uses to identify this service
+
+server:
+  port: 8082                     # choose any free port for this service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka   # Eureka server address
+    register-with-eureka: true   # register self on startup (default true)
+    fetch-registry: true         # pull registry so this service can discover others
+  instance:
+    prefer-ip-address: true      # register with IP instead of hostname
